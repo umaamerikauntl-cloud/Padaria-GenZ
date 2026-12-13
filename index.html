@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Padaria GenZ</title>
-<meta name="claude:search" content="A one-page landing website for Padaria GenZ, a bakery in Timor-Leste that sells cheese bread, milk bread and chocolate bread. Visitors read the bakery's story, see the three breads with prices, and send an order message. Red and yellow bakery site with drawn bread illustrations, a navbar, hero, about, products, reasons, contact form and footer.">
+<meta name="claude:search" content="A one-page landing website for Padaria GenZ, a bakery in Timor-Leste that sells cheese bread, milk bread and chocolate bread. Visitors read the bakery's story, see photos of the three breads with prices, and send an order message. Red and yellow bakery site with bread photos and drawn illustrations, a navbar, hero, about, products, reasons, contact form and footer.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -84,9 +84,8 @@ header{position:sticky;top:0;z-index:10;background:var(--red);color:#fff}
 .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
 .card{background:var(--bg);border-radius:12px;box-shadow:var(--shadow);display:flex;flex-direction:column;overflow:hidden}
 .card.hot{background:var(--red);color:#fff;box-shadow:none}
-.card .pic{background:light-dark(#fff3d6,#2b231a);aspect-ratio:4/3;display:grid;place-items:center;padding:16px}
-.card.hot .pic{background:var(--red-deep)}
-.card .pic svg{width:86%;height:auto}
+.card .pic{aspect-ratio:4/5;background:var(--card)}
+.card .pic img{width:100%;height:100%;object-fit:cover}
 .card .body{padding:24px;display:flex;flex-direction:column;gap:10px;flex:1}
 .card h3{font-size:26px}
 .card .desc{font-size:15px;color:var(--muted)}
@@ -270,7 +269,6 @@ footer{background:#111;color:#cfc9c4;font-size:14px}
    <a class="btn btn-red" href="#contact">Order now</a>
   </div>
   <div class="grid" id="grid"></div>
-  <p class="note">Prices are sample figures. Replace them with your own before publishing.</p>
  </div>
 </section>
 
@@ -342,9 +340,9 @@ footer{background:#111;color:#cfc9c4;font-size:14px}
 <script>
 {
  const breads = [
-  {id:'cheese', name:'Cheese bread', desc:'Small, round and chewy. Crisp outside, soft and cheesy inside. Best eaten warm.', tags:['Cheese','Tapioca flour','Eggs'], price:'$0.50', unit:'each'},
-  {id:'milk', name:'Milk bread', desc:'A soft pull-apart loaf made with fresh milk and butter. Good plain, toasted or with jam.', tags:['Fresh milk','Butter','Soft crumb'], price:'$2.00', unit:'per loaf', hot:true},
-  {id:'choc', name:'Chocolate bread', desc:'Sweet dough rolled with a chocolate swirl and chocolate pieces. A favourite with kids.', tags:['Cocoa','Chocolate pieces','Sweet dough'], price:'$2.50', unit:'per loaf'}
+  {id:'cheese', img:'images/cheese-bread.jpg', name:'Cheese bread', desc:'A soft roll coated in sugar with a creamy cheese filling. Good on its own or dipped in chocolate.', tags:['Cheese filling','Sugar coating','Soft roll'], price:'$2.50'},
+  {id:'milk', img:'images/milk-bread.jpg', name:'Milk bread', desc:'A tall, soft loaf made with fresh milk and butter. Pulls apart in layers. Good plain, toasted or with jam.', tags:['Fresh milk','Butter','Soft crumb'], price:'$2.00', hot:true},
+  {id:'choc', img:'images/chocolate-bread.jpg', name:'Chocolate bread', desc:'Soft chocolate rolls baked together in a tray and pulled apart. A favourite with kids.', tags:['Cocoa','Soft dough','Pull-apart'], price:'$1.50'}
  ];
  const why = [
   {t:'Baked every morning', d:'Nothing is left over from yesterday. What you buy today was baked today.', i:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>'},
@@ -355,12 +353,12 @@ footer{background:#111;color:#cfc9c4;font-size:14px}
  const grid = document.getElementById('grid');
  grid.innerHTML = breads.map(b => `
   <article class="card${b.hot ? ' hot' : ''}">
-   <div class="pic"><svg viewBox="0 0 300 220" role="img" aria-label="${b.name}"><use href="#${b.id}"/></svg></div>
+   <div class="pic"><img src="${b.img}" alt="${b.name}" loading="lazy" width="600" height="750"></div>
    <div class="body">
     <h3>${b.name}</h3>
     <p class="desc">${b.desc}</p>
     <ul>${b.tags.map(t => `<li>${t}</li>`).join('')}</ul>
-    <div class="row"><span class="price">${b.price} <small>${b.unit}</small></span>
+    <div class="row"><span class="price">${b.price}</span>
      <a class="btn ${b.hot ? 'btn-yellow' : 'btn-red'}" href="#contact" data-bread="${b.name}">Order</a></div>
    </div>
   </article>`).join('');
